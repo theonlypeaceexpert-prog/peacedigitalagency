@@ -31,6 +31,7 @@ export type Database = {
           status: Database["public"]["Enums"]["lead_status"]
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           budget?: string | null
           company?: string | null
@@ -84,6 +85,7 @@ export type Database = {
           status: Database["public"]["Enums"]["review_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           body: string
@@ -129,6 +131,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -150,6 +153,7 @@ export type Database = {
           search_console_site: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ga4_property_id?: string | null
           id?: string
@@ -166,17 +170,18 @@ export type Database = {
       }
       website_report_snapshots: {
         Row: {
-          payload: Json
+          payload: NonNullable<Json>
           refreshed_at: string
           report_key: string
         }
+        ComputedFields: never
         Insert: {
-          payload: Json
+          payload: NonNullable<Json>
           refreshed_at?: string
           report_key: string
         }
         Update: {
-          payload?: Json
+          payload?: NonNullable<Json>
           refreshed_at?: string
           report_key?: string
         }
@@ -189,6 +194,7 @@ export type Database = {
           updated_at: string
           updated_by: string
         }
+        ComputedFields: never
         Insert: {
           issue_key: string
           state: string
@@ -221,6 +227,7 @@ export type Database = {
           repeat_client: boolean | null
           service: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           body?: string | null
@@ -263,6 +270,7 @@ export type Database = {
           s5: number | null
           total: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
@@ -286,7 +294,7 @@ export type Database = {
         }[]
       }
       get_review_stats: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           average: number
           s1: number

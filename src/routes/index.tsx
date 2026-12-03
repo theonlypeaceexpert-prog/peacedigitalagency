@@ -8,6 +8,8 @@ import { SitePreview } from "@/components/site/SitePreview";
 import { TrustedReviews } from "@/components/site/TrustedReviews";
 import { servicePages } from "@/lib/service-pages";
 import { Button } from "@/components/ui/button";
+import founderPortrait from "@/assets/muhammad-olaitan.jpg.asset.json";
+import { assetUrl } from "@/lib/asset-url";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -18,7 +20,9 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Shopify web design, Shopify SEO services, Klaviyo email marketing and AI automation for eCommerce brands. Explore the portfolio and discuss your project." },
       { property: "og:url", content: "https://www.deepeaceagency.com/" },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: assetUrl(founderPortrait.url) },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: assetUrl(founderPortrait.url) },
     ],
     links: [{ rel: "canonical", href: "https://www.deepeaceagency.com/" }],
     scripts: [
@@ -56,54 +60,84 @@ function Home() {
         />
 
         <div className="relative mx-auto max-w-7xl px-6 pt-16 pb-24 sm:pt-24 sm:pb-32">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs font-medium"
-          >
-            <Sparkles size={14} className="text-accent" />
-            Premium Digital Growth · est. 2021
-          </motion.div>
+          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(270px,0.65fr)] xl:gap-16">
+            <div className="min-w-0">
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs font-medium"
+              >
+                <Sparkles size={14} className="text-accent" />
+                Premium Digital Growth · est. 2021
+              </motion.div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="mt-6 font-display text-5xl sm:text-7xl lg:text-[88px] leading-[0.95] font-bold tracking-tight text-balance"
-          >
-            We build <span className="italic font-light">high-converting</span><br />
-            eCommerce experiences<br />
-            that <span className="text-gradient">scale.</span>
-          </motion.h1>
+              <motion.h1
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.1 }}
+                className="mt-6 max-w-4xl font-display text-5xl leading-[0.98] font-bold tracking-tight text-balance sm:text-7xl lg:text-6xl xl:text-7xl"
+              >
+                We build <span className="italic font-light">high-converting</span><br />
+                eCommerce experiences<br />
+                that <span className="text-gradient">scale.</span>
+              </motion.h1>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4 }}
-            className="mt-8 max-w-2xl text-lg text-muted-foreground"
-          >
-            DǝǝPeaçeAɠency (DeePeace Agency) brings Shopify web design, Shopify SEO services,
-            Klaviyo email marketing and AI automation together for eCommerce brands worldwide.
-          </motion.p>
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.4 }}
+                className="mt-8 max-w-2xl text-lg text-muted-foreground"
+              >
+                DǝǝPeaçeAɠency (DeePeace Agency) brings Shopify web design, Shopify SEO services,
+                Klaviyo email marketing and AI automation together for eCommerce brands worldwide.
+              </motion.p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
-            className="mt-10 flex flex-wrap gap-4"
-          >
-            <Link to="/portfolio" className="group inline-flex items-center gap-2 rounded-full bg-foreground text-background px-7 py-4 font-medium hover:opacity-90 transition">
-              View Portfolio
-              <ArrowUpRight size={18} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" />
-            </Link>
-            <Link to="/contact" className="inline-flex items-center gap-2 rounded-full glass px-7 py-4 font-medium hover:bg-secondary/40 transition">
-              HIRE ME
-            </Link>
-          </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5 }}
+                className="mt-10 flex flex-wrap gap-4"
+              >
+                <Link to="/portfolio" className="group inline-flex items-center gap-2 rounded-full bg-foreground text-background px-7 py-4 font-medium hover:opacity-90 transition">
+                  View Portfolio
+                  <ArrowUpRight size={18} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" />
+                </Link>
+                <Link to="/contact" className="inline-flex items-center gap-2 rounded-full glass px-7 py-4 font-medium hover:bg-secondary/40 transition">
+                  HIRE ME
+                </Link>
+              </motion.div>
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 18, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+              className="mx-auto w-full max-w-[360px] lg:max-w-none"
+            >
+              <div className="relative overflow-hidden rounded-3xl border border-accent/50 bg-card shadow-xl">
+                <img
+                  src={assetUrl(founderPortrait.url)}
+                  alt="Muhammad Olaitan, Founder & CEO of DeePeace Agency"
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="aspect-[4/5] w-full object-cover object-center"
+                />
+                <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+                  <div className="inline-flex max-w-full rounded-full border border-border/70 bg-background/95 px-5 py-3 shadow-lg backdrop-blur">
+                    <div className="min-w-0">
+                      <p className="truncate font-display text-sm font-bold text-foreground sm:text-base">Muhammad Olaitan</p>
+                      <p className="mt-0.5 text-xs text-muted-foreground">Founder &amp; CEO</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
 
           {/* stats */}
-          <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-px bg-border rounded-3xl overflow-hidden glass">
+          <div className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-border glass md:grid-cols-4">
             {stats.map((s, i) => (
               <motion.div
                 key={s.label}

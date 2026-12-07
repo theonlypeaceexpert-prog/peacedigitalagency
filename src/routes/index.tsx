@@ -10,6 +10,7 @@ import { servicePages } from "@/lib/service-pages";
 import { Button } from "@/components/ui/button";
 import founderPortrait from "@/assets/muhammad-olaitan.jpg.asset.json";
 import { assetUrl } from "@/lib/asset-url";
+import { TypingText } from "@/components/site/TypingText";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -72,11 +73,20 @@ function Home() {
                 Premium Digital Growth · est. 2021
               </motion.div>
 
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="mt-6"
+              >
+                <TypingText />
+              </motion.div>
+
               <motion.h1
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.1 }}
-                className="mt-6 max-w-4xl font-display text-5xl leading-[0.98] font-bold tracking-tight text-balance sm:text-7xl lg:text-6xl xl:text-7xl"
+                className="mt-4 max-w-4xl font-display text-5xl leading-[0.98] font-bold tracking-tight text-balance sm:text-7xl lg:text-6xl xl:text-7xl"
               >
                 We build <span className="italic font-light">high-converting</span><br />
                 eCommerce experiences<br />

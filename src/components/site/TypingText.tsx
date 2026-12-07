@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 
 const phrases = [
-  "Hi, We Are The DǝǝPeaçeAɠency",
+  "Hi, We Are DeePeace Agency",
   "You Are In The Right Place",
 ] as const;
 
@@ -42,12 +42,12 @@ export function TypingText() {
   }, [characterCount, isDeleting, phrase, shouldReduceMotion]);
 
   return (
-    <p className="flex min-h-7 items-center whitespace-nowrap font-display text-base font-semibold tracking-tight text-accent sm:min-h-8 sm:text-2xl">
+    <p className="flex min-h-7 items-center whitespace-nowrap font-display text-base font-bold tracking-tight text-foreground sm:min-h-8 sm:text-2xl">
       <span className="sr-only">{phrases.join(". ")}</span>
       <span aria-hidden="true">{phrase.slice(0, characterCount)}</span>
       <span
         aria-hidden="true"
-        className="ml-1 inline-block h-[1.1em] w-0.5 animate-pulse bg-accent motion-reduce:animate-none"
+        className="ml-1 inline-block h-[1.1em] w-0.5 animate-pulse bg-foreground motion-reduce:animate-none"
       />
     </p>
   );
